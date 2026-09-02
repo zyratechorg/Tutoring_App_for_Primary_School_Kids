@@ -1509,6 +1509,7 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
 .billing-toggle-container {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   margin-top: 2rem;
   padding: 0.35rem 0.5rem;
@@ -1517,6 +1518,9 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
   border-radius: var(--radius-full, 9999px);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
   user-select: none;
+  white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .billing-toggle-label {
@@ -1530,6 +1534,8 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .billing-toggle-label.active {
@@ -1541,9 +1547,10 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
 .toggle-switch {
   position: relative;
   display: inline-block;
-  width: 56px;
-  height: 30px;
+  width: 52px;
+  height: 28px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .toggle-switch input {
@@ -1566,8 +1573,8 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
 .toggle-slider::before {
   position: absolute;
   content: "";
-  height: 22px;
-  width: 22px;
+  height: 20px;
+  width: 20px;
   left: 4px;
   bottom: 4px;
   background-color: #FFFFFF;
@@ -1581,12 +1588,58 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
 }
 
 .toggle-switch input:checked + .toggle-slider::before {
-  transform: translateX(26px);
+  transform: translateX(24px);
 }
 
 .toggle-switch input:focus-visible + .toggle-slider {
   outline: 2px solid var(--primary, #6340B5);
   outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .billing-toggle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg, 16px);
+    width: 100%;
+    max-width: 310px;
+    margin: 1.5rem auto 0;
+  }
+
+  .billing-toggle-label {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.85rem;
+    box-sizing: border-box;
+  }
+
+  .toggle-switch {
+    width: 52px;
+    height: 28px;
+    margin: 0.15rem 0;
+  }
+
+  .toggle-slider::before {
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+  }
+
+  .toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(24px);
+  }
+
+  .billing-toggle-label .badge {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.45rem;
+  }
 }
 
 /* --- CTA Banner Section above Footer --- */
