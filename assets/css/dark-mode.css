@@ -311,3 +311,40 @@ html.dark .map-overlay-card {
 html.dark .card-img-wrapper {
   background: #0F172A;
 }
+
+/* --- Billing Toggle Switch Dark Mode --- */
+html.dark .billing-toggle-container {
+  background: #0F172A;
+  border-color: #334155;
+}
+
+html.dark .billing-toggle-label {
+  color: #94A3B8;
+}
+
+html.dark .billing-toggle-label.active {
+  color: #F8FAFC;
+  background: #1E293B;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .toggle-slider {
+  background-color: #334155;
+}
+
+html.dark .toggle-switch input:checked + .toggle-slider {
+  background-color: #818CF8;
+}
+
+/* --- Trial Form Dark Mode Overrides --- */
+html.dark .trial-form-input,
+html.dark .trial-form-select {
+  background-color: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+html.dark .trial-form-input:focus,
+html.dark .trial-form-select:focus {
+  border-color: #818CF8;
+}

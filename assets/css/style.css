@@ -1504,3 +1504,181 @@ p, span, h1, h2, h3, h4, h5, h6, a, div, label {
     width: calc(50% - 0.875rem); /* Keeps width consistent with the 2-column layout gap of 1.75rem */
   }
 }
+
+/* --- Billing Toggle Switch Component --- */
+.billing-toggle-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding: 0.35rem 0.5rem;
+  background: var(--bg-muted, #F1F5F9);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  user-select: none;
+}
+
+.billing-toggle-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-full, 9999px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.billing-toggle-label.active {
+  color: var(--text-main);
+  background: var(--bg-surface, #FFFFFF);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--border-color, #CBD5E1);
+  border-radius: 30px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.toggle-slider::before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background-color: var(--primary, #6340B5);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(26px);
+}
+
+.toggle-switch input:focus-visible + .toggle-slider {
+  outline: 2px solid var(--primary, #6340B5);
+  outline-offset: 2px;
+}
+
+/* --- CTA Banner Section above Footer --- */
+.cta-section {
+  padding: 4rem 1.5rem;
+}
+
+.cta-banner-card {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 3.5rem 2.5rem;
+  background: linear-gradient(135deg, rgba(99, 64, 181, 0.07) 0%, rgba(6, 182, 212, 0.09) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.cta-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.cta-btn-group .btn {
+  padding: 0.85rem 1.8rem;
+  font-size: 1rem;
+}
+
+/* --- Free Trial Scheduler Form Styling & 360px Mobile Layout --- */
+.trial-booking-card {
+  padding: 2.5rem;
+  box-sizing: border-box;
+}
+
+.trial-form-group {
+  margin-bottom: 1.15rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.trial-form-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.925rem;
+  color: var(--text-main);
+  margin-bottom: 0.4rem;
+}
+
+.trial-form-input,
+.trial-form-select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trial-form-input:focus,
+.trial-form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+/* Fix datetime-local rendering on 360px viewports */
+input[type="datetime-local"].trial-form-input {
+  max-width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .trial-booking-card {
+    padding: 1.25rem 1rem !important;
+  }
+
+  .trial-form-input,
+  .trial-form-select {
+    font-size: 16px !important; /* Prevents auto-zoom on mobile safari/chrome */
+    padding: 0.65rem 0.75rem;
+  }
+}

@@ -21,7 +21,9 @@ const GLOBE_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" s
 function updateThemeIcons(isDark) {
   const themeToggles = document.querySelectorAll('.theme-toggle-btn');
   themeToggles.forEach(btn => {
-    btn.innerHTML = isDark ? `${SUN_SVG} <span>Light</span>` : `${MOON_SVG} <span>Dark</span>`;
+    btn.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    btn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+    btn.setAttribute('title', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
   });
 }
 
@@ -61,13 +63,13 @@ function initRtl() {
   }
 
   rtlToggles.forEach(btn => {
-    btn.innerHTML = `${GLOBE_SVG} <span>RTL</span>`;
+    btn.innerHTML = `<span>RTL</span>`;
     btn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('dir') === 'rtl';
       const next = !current;
       document.documentElement.setAttribute('dir', next ? 'rtl' : 'ltr');
       localStorage.setItem('brightsparks_rtl', next);
-      showToast(next ? 'RTL Mode Enabled' : 'LTR Mode Enabled', GLOBE_SVG);
+      showToast(next ? 'RTL Mode Enabled' : 'LTR Mode Enabled', '');
     });
   });
 }
@@ -123,8 +125,10 @@ function initPricingToggle() {
   if (!toggleInput) return;
 
   const priceElements = document.querySelectorAll('[data-monthly-price]');
+  const monthlyLabel = document.getElementById('monthly-label');
+  const annualLabel = document.getElementById('annual-label');
 
-  toggleInput.addEventListener('change', () => {
+  const updateState = () => {
     const isAnnual = toggleInput.checked;
     priceElements.forEach(el => {
       const monthly = el.getAttribute('data-monthly-price');
@@ -135,8 +139,42 @@ function initPricingToggle() {
         el.textContent = `$${monthly}`;
       }
     });
-    showToast(isAnnual ? '🎉 20% Annual Discount Applied!' : 'Monthly Billing Selected');
+
+    if (monthlyLabel && annualLabel) {
+      if (isAnnual) {
+        monthlyLabel.classList.remove('active');
+        annualLabel.classList.add('active');
+      } else {
+        monthlyLabel.classList.add('active');
+        annualLabel.classList.remove('active');
+      }
+    }
+  };
+
+  toggleInput.addEventListener('change', () => {
+    updateState();
+    showToast(toggleInput.checked ? '🎉 20% Annual Discount Applied!' : 'Monthly Billing Selected');
   });
+
+  if (monthlyLabel) {
+    monthlyLabel.addEventListener('click', () => {
+      if (toggleInput.checked) {
+        toggleInput.checked = false;
+        toggleInput.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  if (annualLabel) {
+    annualLabel.addEventListener('click', () => {
+      if (!toggleInput.checked) {
+        toggleInput.checked = true;
+        toggleInput.dispatchEvent(new Event('change'));
+      }
+    });
+  }
+
+  updateState();
 }
 
 /* --- 6. FAQ Accordion & Category Filter --- */
@@ -228,6 +266,8 @@ function initModals() {
 }
 
 /* --- 9. Toast Notification System --- */
+let toastTimeoutId = null;
+
 function showToast(message, iconHtml = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`) {
   let container = document.getElementById('toast-container');
   if (!container) {
@@ -237,18 +277,29 @@ function showToast(message, iconHtml = `<svg width="20" height="20" viewBox="0 0
     document.body.appendChild(container);
   }
 
+  // Clear any existing active toast so only ONE toast is displayed at a time
+  if (toastTimeoutId) {
+    clearTimeout(toastTimeoutId);
+    toastTimeoutId = null;
+  }
+  container.innerHTML = '';
+
   const toast = document.createElement('div');
   toast.className = 'toast-item';
+  const iconSpan = iconHtml ? `<span class="toast-icon flex items-center justify-center">${iconHtml}</span>` : '';
   toast.innerHTML = `
-    <span class="toast-icon flex items-center justify-center">${iconHtml}</span>
+    ${iconSpan}
     <span>${message}</span>
   `;
 
   container.appendChild(toast);
 
-  setTimeout(() => {
+  toastTimeoutId = setTimeout(() => {
     toast.style.opacity = '0';
     toast.style.transform = 'translateY(-10px)';
-    setTimeout(() => toast.remove(), 300);
-  }, 3200);
+    setTimeout(() => {
+      toast.remove();
+      toastTimeoutId = null;
+    }, 300);
+  }, 2500);
 }
